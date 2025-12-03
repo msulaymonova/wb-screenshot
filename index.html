@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WB Screenshot Online</title>
+<style>
+body { margin:0; padding:0; font-family:Arial; background:#f5f5f5; }
+#app { display:flex; height:100vh; }
+.left, .right { background:white; margin:10px; border-radius:10px; padding:10px; overflow:auto; }
+.left { flex:1; }
+.right { width:300px; }
+img.mock { width:100%; border-radius:10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="left">
+    <h3>Preview</h3>
+    <select id="mode"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select>
+    <input type="date" id="date">
+    <div id="preview" style="position:relative; margin-top:10px;">
+      <img id="mock" class="mock" src="assets/mobile_mock.png">
+      <img id="banner" style="position:absolute; display:none;">
+    </div>
+    <button id="download">Download PNG</button>
+  </div>
+
+  <div class="right">
+    <h3>Upload Banner</h3>
+    <input type="file" id="upload" accept="image/*">
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const mode=document.getElementById("mode");
+const mock=document.getElementById("mock");
+const banner=document.getElementById("banner");
+const preview=document.getElementById("preview");
+
+mode.onchange=()=>{ mock.src="assets/"+(mode.value==="mobile"?"mobile_mock.png":"desktop_mock.png"); };
+
+document.getElementById("upload").onchange=e=>{
+ const f=e.target.files[0]; if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{ banner.src=r.result; banner.style.display="block"; banner.style.left="50px"; banner.style.top="80px"; banner.style.width="200px"; banner.style.height="100px"; };
+ r.readAsDataURL(f);
+};
+
+document.getElementById("download").onclick=()=>{
+ html2canvas(preview).then(c=>{
+  const a=document.createElement("a");
+  a.href=c.toDataURL(); a.download="wb_screenshot.png"; a.click();
+ });
+};
+</script>
+</body>
+</html>
